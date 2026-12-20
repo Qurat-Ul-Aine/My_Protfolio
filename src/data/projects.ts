@@ -11,10 +11,21 @@ export interface ProjectChipGroup {
   items: string[];
 }
 
+export interface ProjectDetails {
+  overview?: string;
+  evaluationCriteria?: { label: string; weight: number }[];
+  scoringNote?: string;
+  engineeringHighlights?: string[];
+  challenges?: string[];
+  status?: string;
+  plannedFeatures?: string[];
+}
+
 export interface Project {
   title: string;
   tagline: string;
   description: string;
+  details?: ProjectDetails;
   badges?: string[];
   chipGroups?: ProjectChipGroup[];
   miniItems?: ProjectMiniItem[];
@@ -31,6 +42,7 @@ export interface Project {
   apkUrl?: string;
   demoVideoUrl?: string;
   githubUrl?: string;
+  githubRepositoryPending?: boolean;
   image?: string;
   imageAlt?: string;
   featured: boolean;
@@ -38,6 +50,76 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    title: 'Interviewly — AI Voice Interview Practice Platform',
+    tagline: 'AI-powered voice interview practice with structured, evidence-based feedback.',
+    badges: ['Solo-developed', 'Built & deployed'],
+    description:
+      'Candidates choose a job role and Junior, Mid, or Senior experience level, optionally add a job description, and complete a real-time voice interview with an AI interviewer. Interviewly then provides structured feedback, a question-by-question review, and delivery metrics.',
+    details: {
+      overview:
+        'A solo-developed AI-powered platform where candidates select a job role, experience level (Junior/Mid/Senior), and optionally provide a job description. They participate in a real-time voice interview with an AI interviewer and receive structured feedback after the interview.',
+      evaluationCriteria: [
+        { label: 'Technical Accuracy', weight: 35 },
+        { label: 'Depth & Reasoning', weight: 25 },
+        { label: 'Communication', weight: 20 },
+        { label: 'Structure', weight: 20 },
+      ],
+      scoringNote:
+        'The final score is calculated by application code using these fixed weights, not generated directly by AI. Scoring accuracy has not been independently verified.',
+      engineeringHighlights: [
+        'Supabase authentication, PostgreSQL, and Row Level Security (RLS).',
+        'Scores can only be written by the server; browser-side score manipulation is blocked.',
+        'Protected API routes and secured, idempotent Vapi webhooks.',
+        'Transcript prompt-injection protection and manipulation detection.',
+        'Interview duration, retry, and daily usage limits.',
+        'Gemini quota-aware error handling.',
+        '22 unit tests and an evaluation harness with 13 labelled transcripts.',
+      ],
+      challenges: [
+        'Server-side score security: keeping scoring authoritative in application code and preventing browser-side changes.',
+        'Vapi webhooks and local development: working through voice-provider webhook delivery and local testing constraints while making webhook handling secure and idempotent.',
+        'Gemini free-tier quotas: handling quota limits with user-facing error paths rather than assuming uninterrupted model availability.',
+        'Resumable evaluation harness: building a harness that can resume transcript evaluations and use labelled examples for repeatable checks.',
+      ],
+      status:
+        'Built and deployed. Production end-to-end verification is still in progress; no production scoring-accuracy or performance claims are made.',
+      plannedFeatures: [
+        'Urdu and Urdu-English interviews',
+        'Text-only interviews',
+        'Resume upload',
+        'Recruiter mode',
+      ],
+    },
+    stack: [
+      'Next.js 16 App Router',
+      'React 19',
+      'TypeScript',
+      'Tailwind CSS 4',
+      'Supabase Authentication',
+      'PostgreSQL',
+      'Row Level Security (RLS)',
+      'Vapi Voice AI',
+      'Google Gemini',
+      'Zod',
+      'Vercel',
+    ],
+    features: [
+      'AI-powered, real-time voice interviews.',
+      'Interview setup by job role and Junior, Mid, or Senior experience level, with an optional job description.',
+      'Four weighted evaluation dimensions: Technical Accuracy (35%), Depth & Reasoning (25%), Communication (20%), and Structure (20%).',
+      'Evidence-based feedback with quotes from the candidate’s answers.',
+      'Question-by-question review with improved sample answers based only on information provided by the candidate.',
+      'Transcript review and limited correction of misheard words with safeguards.',
+      'Separate delivery metrics, including answer length and filler words.',
+      'Dashboard with score history and dimension averages.',
+    ],
+    liveUrl: 'https://ai-interview-platform-eight-ruby.vercel.app/',
+    liveLabel: 'Live Demo',
+    githubRepositoryPending: true,
+    featured: true,
+    showCaseStudy: false,
+  },
   {
     title: 'Life Ways Rehabilitation Center',
     tagline:
