@@ -144,7 +144,7 @@ export const profile: ProfileData = {
   resumeUrl: '/resume.pdf',
   image: '/avatar/base.webp',
   imageAlt: 'Illustrated portrait of Qurat Ul Ain, Full Stack Developer, working on a laptop',
-  introVideo: '', // TODO: fill from Qurat (set URL e.g. '/assets/intro.mp3' or video path to enable Meet me & transcript)
+  introVideo: '',
   introTranscript: [
     "Hi, I'm Qurat Ul Ain, a full stack developer.",
     'I build AI-powered web products that are fast, and easy to find on search engines and AI assistants.',
@@ -152,8 +152,9 @@ export const profile: ProfileData = {
     "I'm open to full-time roles and select freelance projects.",
     'Take a look at my work below, or hit Work with me.',
   ],
-  bookingUrl: '', // TODO: fill from Qurat (optional Cal.com or Calendly link)
-  formEndpoint: '', // TODO: fill from Qurat (optional Formspree endpoint e.g. 'https://formspree.io/f/...')
+  bookingUrl: '',
+  formEndpoint:
+    (import.meta.env?.VITE_FORM_ENDPOINT as string | undefined)?.trim() || '',
 };
 
 export interface HeroSnapshotCard {
@@ -200,78 +201,78 @@ export const projects: Project[] = [
     showClientName: false,
     inProgress: false,
     tags: ['AI', 'Full Stack'],
-    problem: '', // TODO: fill from Qurat
-    role: '', // TODO: fill from Qurat
-    stack: [], // TODO: fill from Qurat
-    aiLayer: '', // TODO: fill from Qurat
-    result: '', // TODO: fill from Qurat
-    liveUrl: '', // TODO: fill from Qurat
-    githubUrl: '', // TODO: fill from Qurat
-    screenshot: '', // TODO: fill from Qurat
-    screenshotAlt: '', // TODO: fill from Qurat
+    problem: '',
+    role: '',
+    stack: [],
+    aiLayer: '',
+    result: '',
+    liveUrl: '',
+    githubUrl: '',
+    screenshot: '',
+    screenshotAlt: '',
     caseStudy: {
-      problem: '', // TODO: fill from Qurat
-      approachAndDecisions: [], // TODO: fill from Qurat
-      architectureImage: '', // TODO: fill from Qurat
-      architectureImageAlt: '', // TODO: fill from Qurat
-      architectureNotes: '', // TODO: fill from Qurat
-      metrics: [], // TODO: fill from Qurat
-      result: '', // TODO: fill from Qurat
-      lessons: [], // TODO: fill from Qurat
+      problem: '',
+      approachAndDecisions: [],
+      architectureImage: '',
+      architectureImageAlt: '',
+      architectureNotes: '',
+      metrics: [],
+      result: '',
+      lessons: [],
     },
   },
   {
     id: 'competition-ai-assistant',
     title: 'Autonomous Research & Workflow Agent',
     type: 'competition',
-    competitionResult: '', // TODO: fill from Qurat (e.g. '2nd place')
+    competitionResult: '',
     inProgress: false,
     tags: ['AI', 'Full Stack'],
-    problem: '', // TODO: fill from Qurat
-    role: '', // TODO: fill from Qurat
-    stack: [], // TODO: fill from Qurat
-    aiLayer: '', // TODO: fill from Qurat
-    result: '', // TODO: fill from Qurat
-    liveUrl: '', // TODO: fill from Qurat
-    githubUrl: '', // TODO: fill from Qurat
-    screenshot: '', // TODO: fill from Qurat
-    screenshotAlt: '', // TODO: fill from Qurat
+    problem: '',
+    role: '',
+    stack: [],
+    aiLayer: '',
+    result: '',
+    liveUrl: '',
+    githubUrl: '',
+    screenshot: '',
+    screenshotAlt: '',
     caseStudy: {
-      problem: '', // TODO: fill from Qurat
-      approachAndDecisions: [], // TODO: fill from Qurat
-      architectureImage: '', // TODO: fill from Qurat
-      architectureImageAlt: '', // TODO: fill from Qurat
-      architectureNotes: '', // TODO: fill from Qurat
-      metrics: [], // TODO: fill from Qurat
-      result: '', // TODO: fill from Qurat
-      lessons: [], // TODO: fill from Qurat
+      problem: '',
+      approachAndDecisions: [],
+      architectureImage: '',
+      architectureImageAlt: '',
+      architectureNotes: '',
+      metrics: [],
+      result: '',
+      lessons: [],
     },
   },
   {
     id: 'competition-fullstack-platform',
     title: 'Real-Time Civic Triage Web Application',
     type: 'competition',
-    competitionResult: '', // TODO: fill from Qurat
+    competitionResult: '',
     inProgress: false,
     tags: ['Full Stack'],
-    problem: '', // TODO: fill from Qurat
-    role: '', // TODO: fill from Qurat
-    stack: [], // TODO: fill from Qurat
-    aiLayer: '', // TODO: fill from Qurat
-    result: '', // TODO: fill from Qurat
-    liveUrl: '', // TODO: fill from Qurat
-    githubUrl: '', // TODO: fill from Qurat
-    screenshot: '', // TODO: fill from Qurat
-    screenshotAlt: '', // TODO: fill from Qurat
+    problem: '',
+    role: '',
+    stack: [],
+    aiLayer: '',
+    result: '',
+    liveUrl: '',
+    githubUrl: '',
+    screenshot: '',
+    screenshotAlt: '',
     caseStudy: {
-      problem: '', // TODO: fill from Qurat
-      approachAndDecisions: [], // TODO: fill from Qurat
-      architectureImage: '', // TODO: fill from Qurat
-      architectureImageAlt: '', // TODO: fill from Qurat
-      architectureNotes: '', // TODO: fill from Qurat
-      metrics: [], // TODO: fill from Qurat
-      result: '', // TODO: fill from Qurat
-      lessons: [], // TODO: fill from Qurat
+      problem: '',
+      approachAndDecisions: [],
+      architectureImage: '',
+      architectureImageAlt: '',
+      architectureNotes: '',
+      metrics: [],
+      result: '',
+      lessons: [],
     },
   },
   {
@@ -280,24 +281,24 @@ export const projects: Project[] = [
     type: 'personal',
     inProgress: false,
     tags: ['Full Stack', 'Technical SEO'],
-    problem: '', // TODO: fill from Qurat
-    role: '', // TODO: fill from Qurat
-    stack: [], // TODO: fill from Qurat
-    aiLayer: '', // TODO: fill from Qurat
-    result: '', // TODO: fill from Qurat
-    liveUrl: '', // TODO: fill from Qurat
-    githubUrl: '', // TODO: fill from Qurat
-    screenshot: '', // TODO: fill from Qurat
-    screenshotAlt: '', // TODO: fill from Qurat
+    problem: '',
+    role: '',
+    stack: [],
+    aiLayer: '',
+    result: '',
+    liveUrl: '',
+    githubUrl: '',
+    screenshot: '',
+    screenshotAlt: '',
     caseStudy: {
-      problem: '', // TODO: fill from Qurat
-      approachAndDecisions: [], // TODO: fill from Qurat
-      architectureImage: '', // TODO: fill from Qurat
-      architectureImageAlt: '', // TODO: fill from Qurat
-      architectureNotes: '', // TODO: fill from Qurat
-      metrics: [], // TODO: fill from Qurat
-      result: '', // TODO: fill from Qurat
-      lessons: [], // TODO: fill from Qurat
+      problem: '',
+      approachAndDecisions: [],
+      architectureImage: '',
+      architectureImageAlt: '',
+      architectureNotes: '',
+      metrics: [],
+      result: '',
+      lessons: [],
     },
   },
 ];
@@ -343,10 +344,9 @@ export const experience: ExperienceItem[] = [
       'Reporting: tracking organic impressions, clicks, and technical health trends.',
     ],
     liveSites: [
-      // TODO: fill from Qurat (1 to 3 live sites worked on)
       // Example: { url: 'https://example.com', label: 'example.com', roleDescription: 'Technical audit & on-page SEO' }
     ],
-    result: '', // TODO: fill from Qurat (only if real numbers exist)
+    result: '',
   },
   {
     id: 'frontend-internship',
@@ -403,7 +403,6 @@ export const skills: SkillGroup[] = [
       'AI evaluation',
     ],
     tools: [
-      // TODO: fill from Qurat (specific AI frameworks and APIs)
     ],
   },
   {

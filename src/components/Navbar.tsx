@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Github, Instagram, Linkedin, Menu, X } from 'lucide-react';
+import { Github, Linkedin, Menu, X } from 'lucide-react';
 import { profile } from '../data/portfolio';
 
 interface NavbarProps {
@@ -206,15 +206,6 @@ export function Navbar({ onOpenResume }: NavbarProps) {
               >
                 <Linkedin className="h-4 w-4" aria-hidden="true" />
               </a>
-              <a
-                href="https://www.instagram.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="btn-glass-pill h-9 w-9 inline-flex items-center justify-center"
-              >
-                <Instagram className="h-4 w-4" aria-hidden="true" />
-              </a>
             </div>
 
             <div className="pt-2">
@@ -257,16 +248,6 @@ export function Navbar({ onOpenResume }: NavbarProps) {
           <Linkedin className="h-4 w-4" aria-hidden="true" />
         </a>
 
-        <a
-          href="https://www.instagram.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-          title="Instagram"
-          className="h-10 w-10 rounded-full bg-[#07070D]/60 backdrop-blur-xl border border-white/20 shadow-[inset_0_1px_0_rgba(255,255,255,0.4),0_8px_24px_rgba(0,0,0,0.35)] flex items-center justify-center text-[#F5F5FA] hover:text-[#F472B6] hover:border-[#F472B6]/60 hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F472B6]"
-        >
-          <Instagram className="h-4 w-4" aria-hidden="true" />
-        </a>
       </aside>
     </>
   );

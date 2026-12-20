@@ -23,6 +23,12 @@ export default function App() {
 
   return (
     <div id="top" className="relative min-h-screen bg-[#07070D] text-[#F5F5FA] overflow-x-clip">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-[#F5F5FA] focus:px-5 focus:py-3 focus:text-[#07070D]"
+      >
+        Skip to main content
+      </a>
       <Preloader />
 
       {/* Fixed animated liquid mesh blobs behind all glass surfaces */}
