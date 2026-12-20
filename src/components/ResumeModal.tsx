@@ -9,31 +9,141 @@ interface ResumeModalProps {
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
 
-const TECHNICAL_SKILLS = [
+const RESUME_SKILLS: { category: string; items: string }[] = [
+  {
+    category: 'Languages',
+    items: 'JavaScript (ES6+), TypeScript, HTML5, CSS3',
+  },
   {
     category: 'Frontend',
-    items: 'HTML5, CSS3, Tailwind CSS, JavaScript (ES6+), TypeScript, React.js, Next.js',
+    items: 'React.js, Next.js, Tailwind CSS, Responsive Design',
   },
   {
     category: 'Backend',
-    items: 'Node.js, Express.js, REST APIs, Socket.io, JWT authentication',
+    items: 'Node.js, Express.js, REST APIs, JWT Authentication, Role-Based Access Control',
   },
   {
     category: 'Databases',
-    items: 'PostgreSQL, MongoDB, MySQL, Prisma ORM (MERN and PERN stacks)',
+    items: 'PostgreSQL (Supabase, Neon), MongoDB, MySQL',
+  },
+  {
+    category: 'Generative AI',
+    items: 'LLM APIs, Prompt Engineering, RAG, Voice AI (Speech-to-Text, Text-to-Speech)',
+  },
+  {
+    category: 'Agentic AI',
+    items: 'AI Agents, Tool Use / Function Calling, Multi-Step Workflows, AI Guardrails',
+  },
+  {
+    category: 'SEO',
+    items: 'On-Page & Off-Page SEO, Keyword Research, Google Search Console, Competitor Analysis',
   },
   {
     category: 'Tools',
-    items: 'Git and GitHub, Vite, Cloudinary, production deployment, AI-assisted coding workflows',
+    items: 'Git, GitHub, VS Code, Postman, Vercel, Render, Hostinger',
+  },
+];
+
+interface ResumeEntry {
+  title: string;
+  meta?: string;
+  location?: string;
+  bullets: string[];
+}
+
+const RESUME_EXPERIENCE: ResumeEntry[] = [
+  {
+    title: 'Freelance Full Stack Developer',
+    meta: 'Remote · Dec 2025 – Present',
+    bullets: [
+      'Design, build, and deploy full-stack web applications for clients using React.js, Next.js, Node.js, Express, and PostgreSQL/MongoDB, from requirements to live launch.',
+      'Built client websites and web apps, including e-commerce stores, landing pages, and role-based dashboards, with authentication, admin panels, and mobile-first interfaces.',
+      'Integrated third-party APIs and Generative AI / LLM APIs into client applications.',
+      'Applied on-page SEO best practices (semantic HTML, metadata, performance tuning) to every build so sites are discoverable from day one.',
+      'Managed the full project lifecycle independently: scoping, communication, development, deployment, and post-launch fixes.',
+    ],
   },
   {
-    category: 'Additional: AI',
-    items: 'Generative AI, Agentic AI (tool calling), RAG and vector retrieval, prompt design, AI evaluation',
+    title: 'Web Development Intern',
+    meta: 'indoLike, India · Aug 2025 – Sep 2025',
+    bullets: [
+      'Built responsive user interfaces with React.js, HTML, and JavaScript for production features.',
+      'Improved front-end components to enhance user experience and page performance.',
+    ],
   },
   {
-    category: 'Additional: SEO',
-    items: 'Technical SEO, On-page SEO, Schema.org JSON-LD, Core Web Vitals (LCP, CLS, INP), sitemaps and indexation',
+    title: 'SEO Intern',
+    meta: '5xDigital, Islamabad, Pakistan · Jun 2025 – Dec 2025',
+    bullets: [
+      'Performed on-page and off-page SEO for live client websites, including keyword research and content optimization.',
+      'Monitored site performance with Google Search Console to guide optimization decisions.',
+      'Conducted competitor analysis to shape SEO strategy and improve search visibility.',
+    ],
   },
+];
+
+const RESUME_PROJECTS: ResumeEntry[] = [
+  {
+    title: 'digiMunshi — Voice-Only Urdu AI Khata for Shopkeepers',
+    meta: 'Live Demo · Team hackathon project (48 hrs)',
+    location: 'Voice AI Agent, Urdu Speech-to-Text/TTS, Guardrails, JWT',
+    bullets: [
+      'Co-built a voice-only AI ledger agent for Pakistani shopkeepers: speak natural Urdu to add udhaar, record payments, and check balances, with spoken replies and no typing. Shipped as a free Android app.',
+      'Solves a real barrier: existing khata apps depend on typing, which keeps semi-literate shopkeepers on paper ledgers.',
+      'Engineered AI guardrails: balance read-back, name disambiguation, unusual-amount flagging, and soft-delete with spoken confirmation.',
+      'Added Urdu and Punjabi-accent voice recognition, WhatsApp receipts, cloud sync, and JWT-secured multi-tenant accounts.',
+    ],
+  },
+  {
+    title: 'Interviewly — AI Mock Interview Platform',
+    meta: 'Live Demo · Next.js, Node.js, Generative AI, AI Agent, Speech-to-Text',
+    bullets: [
+      'Built a voice-based AI interview agent that generates role-specific questions and asks follow-ups in real time.',
+      'Implemented AI-powered scoring on a transparent four-dimension rubric, with question-by-question review and sample answers.',
+      'Added transcript correction with re-evaluation and progress tracking across interviews.',
+    ],
+  },
+  {
+    title: 'Life Ways Rehabilitation Center — Healthcare Platform',
+    meta: 'app.lifewaysrehab.com · Live client project',
+    location: 'React, Node.js/Express, Database, AI Integration',
+    bullets: [
+      'Built a full-stack platform with role-based dashboards for patients, doctors, and admins.',
+      'Added appointment booking, video consultations, AI-powered doctor recommendations, and e-prescriptions.',
+    ],
+  },
+  {
+    title: 'E-Commerce Platform',
+    meta: '',
+    location: 'React, Node.js, Express',
+    bullets: [
+      'Built a full-stack store with authentication, shopping cart, and an admin panel.',
+    ],
+  },
+  {
+    title: 'SaaS Landing Page',
+    meta: '',
+    location: 'Next.js, Tailwind CSS, GSAP',
+    bullets: [
+      'Built an animated, fully responsive product landing page with GSAP scroll animations and micro-interactions.',
+    ],
+  },
+];
+
+const RESUME_EDUCATION = [
+  {
+    title: 'BS in Computer Science — Federal Urdu University, Islamabad',
+    meta: '2022 – 2026',
+    detail: 'CGPA: 3.64 / 4.00',
+  },
+];
+
+const RESUME_CERTIFICATIONS = [
+  '3-Month Full Stack Training — NAVTTC x MetaPi, Islamabad',
+  'Generative & Agentic AI — 3-Month Course (Aug 2026 – Oct 2026)',
+  'National Skill Competency Test (NSCT) 2026 — 78.2 Percentile (HEC, PSEB & P@SHA)',
+  'Full Stack Web Development — CodeWithHarry',
+  'SEO Certification — 5xDigital (7-month internship)',
 ];
 
 async function downloadResumePdf(): Promise<void> {
@@ -43,7 +153,15 @@ async function downloadResumePdf(): Promise<void> {
   const left = 14;
   const right = 196;
   const maxWidth = right - left;
+  const pageBottom = 285;
   let y = 18;
+
+  const ensureSpace = (needed: number) => {
+    if (y + needed > pageBottom) {
+      doc.addPage();
+      y = 18;
+    }
+  };
 
   const drawTextLines = (
     text: string,
@@ -59,12 +177,14 @@ async function downloadResumePdf(): Promise<void> {
     doc.setTextColor(...color);
     const lines = doc.splitTextToSize(text, width) as string[];
     for (const line of lines) {
+      ensureSpace(lineHeight + 1);
       doc.text(line, x, y);
       y += lineHeight;
     }
   };
 
   const drawSectionHeading = (title: string) => {
+    ensureSpace(14);
     y += 4;
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10.5);
@@ -79,10 +199,11 @@ async function downloadResumePdf(): Promise<void> {
 
   const drawBullet = (text: string) => {
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(9.5);
+    doc.setFontSize(9);
     doc.setTextColor(17, 24, 39);
     const lines = doc.splitTextToSize(text, maxWidth - 4.5) as string[];
     lines.forEach((line, idx) => {
+      ensureSpace(4.1);
       if (idx === 0) {
         doc.text('•', left + 1, y);
       }
@@ -91,23 +212,41 @@ async function downloadResumePdf(): Promise<void> {
     });
   };
 
-  const drawEntryHeader = (title: string, rightText: string, subtitle?: string) => {
+  const drawEntry = (entry: ResumeEntry, options?: { showMeta?: boolean }) => {
+    ensureSpace(10);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9.8);
     doc.setTextColor(17, 24, 39);
-    doc.text(title, left, y);
+    doc.text(entry.title, left, y);
+    y += 4.2;
 
-    if (rightText) {
+    if (options?.showMeta === false && entry.meta) {
+      drawTextLines(entry.meta, left, maxWidth, 4, [75, 85, 99], 'normal', 8.8);
+    } else if (entry.meta) {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(75, 85, 99);
-      doc.text(rightText, right, y, { align: 'right' });
+      const metaLines = doc.splitTextToSize(entry.meta, maxWidth - (entry.location ? 90 : 0)) as string[];
+      metaLines.forEach((line) => {
+        ensureSpace(4);
+        doc.text(line, left, y);
+        y += 4;
+      });
+      if (entry.location) {
+        ensureSpace(4);
+        doc.text(entry.location, right, y - metaLines.length * 4, { align: 'right' });
+      }
+    } else if (entry.location) {
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9);
+      doc.setTextColor(75, 85, 99);
+      doc.text(entry.location, right, y - 4.2, { align: 'right' });
     }
-    y += 4.2;
 
-    if (subtitle) {
-      drawTextLines(subtitle, left, maxWidth, 4.1, [75, 85, 99], 'normal', 9);
+    for (const bullet of entry.bullets) {
+      drawBullet(bullet);
     }
+    y += 2.5;
   };
 
   // Header
@@ -118,25 +257,16 @@ async function downloadResumePdf(): Promise<void> {
   y += 6.5;
 
   drawTextLines(
-    'Full Stack Developer · AI-Enabled Web Applications · Technical SEO',
+    'Full Stack Developer | React · Next.js · Node.js | Generative & Agentic AI',
     left,
     maxWidth,
     4.4,
     [17, 24, 39],
     'bold',
-    9.8
+    10
   );
   drawTextLines(
-    'Islamabad, Pakistan · qulain757@gmail.com · [portfolio URL] · [LinkedIn URL] · [GitHub URL]',
-    left,
-    maxWidth,
-    4.1,
-    [75, 85, 99],
-    'normal',
-    9
-  );
-  drawTextLines(
-    'Open to remote worldwide, Pakistan and Gulf time zones',
+    'Islamabad, Pakistan · 0343 0081774 · qulain757@gmail.com · github.com/Qurat-Ul-Aine · linkedin.com/in/qurat-ul-ain',
     left,
     maxWidth,
     4.1,
@@ -148,24 +278,25 @@ async function downloadResumePdf(): Promise<void> {
   // PROFESSIONAL SUMMARY
   drawSectionHeading('PROFESSIONAL SUMMARY');
   drawTextLines(
-    'Full Stack Developer (React, Next.js, Node.js, PostgreSQL, MongoDB) with additional experience in generative and agentic AI and technical SEO.',
+    'Full Stack Developer who ships production-ready web applications end to end, from React and Next.js interfaces to Node.js APIs and PostgreSQL/MongoDB databases. Trained in Generative and Agentic AI, with hands-on experience building AI agents and LLM-powered products, including digiMunshi, a voice-only Urdu AI khata with built-in guardrails that lets Pakistani shopkeepers manage credit hands-free, and a live healthcare platform for a rehabilitation center. Brings a Computer Science degree (CGPA 3.64/4.00) and practical SEO expertise to build fast, responsive, search-friendly products that solve real problems.',
     left,
     maxWidth,
     4.2,
     [17, 24, 39],
     'normal',
-    9.5
+    9.3
   );
 
   // TECHNICAL SKILLS
   drawSectionHeading('TECHNICAL SKILLS');
-  for (const row of TECHNICAL_SKILLS) {
+  for (const row of RESUME_SKILLS) {
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9.5);
+    doc.setFontSize(9.3);
     doc.setTextColor(17, 24, 39);
     const label = `${row.category}: `;
     const labelWidth = doc.getTextWidth(label);
     const firstLine = doc.splitTextToSize(row.items, maxWidth - labelWidth) as string[];
+    ensureSpace(4.2);
     doc.text(label, left, y);
     doc.setFont('helvetica', 'normal');
     doc.text(firstLine[0] || '', left + labelWidth, y);
@@ -173,98 +304,54 @@ async function downloadResumePdf(): Promise<void> {
 
     if (firstLine.length > 1) {
       const restText = firstLine.slice(1).join(' ');
-      drawTextLines(restText, left, maxWidth, 4.2, [17, 24, 39], 'normal', 9.5);
+      drawTextLines(restText, left, maxWidth, 4.2, [17, 24, 39], 'normal', 9.3);
     }
   }
 
-  // SELECTED PROJECT
-  drawSectionHeading('SELECTED PROJECT');
-  drawEntryHeader(
-    'Life Ways Rehabilitation Center',
-    '[Live: URL]',
-    'One platform to run a rehabilitation center: appointments, telehealth, therapy and reports across 5 role-based portals'
-  );
-  drawTextLines(
-    'React, TypeScript, Vite, Tailwind, shadcn/ui, Node.js, Express, Prisma, MySQL, Socket.io, Cloudinary',
-    left,
-    maxWidth,
-    4.1,
-    [75, 85, 99],
-    'normal',
-    9
-  );
-  y += 0.5;
-  drawBullet(
-    'Built a full-stack platform with a public website and 5 role-based portals (Admin, Doctor, Patient/Family, Staff, Intern) secured with JWT authentication.'
-  );
-  drawBullet(
-    'Designed a Prisma schema of about 58 models and 18 backend API areas covering appointments, therapy plans, prescriptions, screening, messaging, and reports.'
-  );
-  drawBullet(
-    'Implemented a Socket.io telehealth waiting room, smart doctor recommendation, notification and email workflows, and PDF report export.'
-  );
+  // PROFESSIONAL EXPERIENCE
+  drawSectionHeading('PROFESSIONAL EXPERIENCE');
+  for (const entry of RESUME_EXPERIENCE) {
+    drawEntry(entry);
+  }
 
-  // EXPERIENCE
-  drawSectionHeading('EXPERIENCE');
-  drawEntryHeader('Full Stack Developer, Freelance', 'Apr 2026 – Present');
-  y += 0.5;
-  drawBullet(
-    'Design and build complete web applications for clients, from requirements and database design to APIs, frontend and deployment.'
-  );
-  drawBullet(
-    'Implement secure JWT authentication, role-based access, REST APIs and real-time features with Socket.io.'
-  );
-  drawBullet(
-    'Handle media uploads, email workflows and production deployment, and maintain applications after release.'
-  );
+  // FEATURED PROJECTS
+  drawSectionHeading('FEATURED PROJECTS');
+  for (const project of RESUME_PROJECTS) {
+    drawEntry(project);
+  }
 
-  y += 2;
-  drawEntryHeader('Generative & Agentic AI Program, Pak Angels', 'Aug 2026 – Oct 2026');
-  y += 0.5;
-  drawBullet(
-    'Completed the Generative and Agentic AI program organized by Pak Angels.'
-  );
-  drawBullet(
-    'Built and deployed generative and agentic AI projects, including Digimunshi.'
-  );
-  drawBullet(
-    'Worked with RAG, tool calling, structured JSON outputs, prompt design and AI evaluation.'
-  );
+  // EDUCATION
+  drawSectionHeading('EDUCATION');
+  for (const edu of RESUME_EDUCATION) {
+    ensureSpace(10);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.8);
+    doc.setTextColor(17, 24, 39);
+    doc.text(edu.title, left, y);
+    y += 4.2;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9);
+    doc.setTextColor(75, 85, 99);
+    const eduMeta = edu.detail ? `${edu.meta} · ${edu.detail}` : edu.meta;
+    doc.text(eduMeta, left, y);
+    y += 5;
+  }
 
-  y += 2;
-  drawEntryHeader('SEO Specialist', 'Jun 2025 – Feb 2026', '5x Digital, COMSATS');
-  y += 0.5;
-  drawBullet(
-    'Audited crawlability, indexation, broken links and redirects, and page speed to prioritize technical fixes.'
-  );
-  drawBullet(
-    'Optimized title tags, meta descriptions, heading hierarchy, and internal linking across [X] pages.'
-  );
-  drawBullet(
-    'Mapped keywords to search intent and restructured content; added Schema.org JSON-LD for rich results.'
-  );
-  drawBullet('Tracked organic impressions, clicks, and technical health in regular reports.');
-
-  y += 2;
-  drawEntryHeader('Frontend Intern', 'Aug 2025 – Oct 2025', '[Indolike] · Part-time, remote');
-  y += 0.5;
-  drawBullet(
-    'Built responsive frontend components and production UI pages using HTML, CSS, JavaScript and React in a collaborative remote team.'
-  );
-
-  // EDUCATION AND TRAINING
-  drawSectionHeading('EDUCATION AND TRAINING');
-  drawEntryHeader('[Degree]', '[Year]', '[University]');
-  y += 1.5;
-  drawTextLines(
-    'Technical and On-Page SEO Track · Generative and Agentic AI Systems (Applied AI Engineering)',
-    left,
-    maxWidth,
-    4.2,
-    [17, 24, 39],
-    'normal',
-    9.5
-  );
+  // CERTIFICATIONS
+  drawSectionHeading('CERTIFICATIONS');
+  for (const cert of RESUME_CERTIFICATIONS) {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.3);
+    doc.setTextColor(17, 24, 39);
+    const lines = doc.splitTextToSize(`• ${cert}`, maxWidth - 4.5) as string[];
+    lines.forEach((line, idx) => {
+      ensureSpace(4.1);
+      doc.text(idx === 0 ? '•' : '', left + 1, y);
+      doc.text(line.replace(/^•\s*/, ''), left + 4.5, y);
+      y += 4.1;
+    });
+    y += 1;
+  }
 
   doc.save('Qurat-Ul-Ain-Resume.pdf');
 }
@@ -550,13 +637,10 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
               QURAT UL AIN
             </h2>
             <p className="mt-1 font-semibold text-[#111827]">
-              Full Stack Developer · AI-Enabled Web Applications · Technical SEO
+              Full Stack Developer | React · Next.js · Node.js | Generative &amp; Agentic AI
             </p>
             <p className="mt-1 text-[#4B5563]">
-              Islamabad, Pakistan · qulain757@gmail.com · [portfolio URL] · [LinkedIn URL] · [GitHub URL]
-            </p>
-            <p className="mt-0.5 text-[#4B5563]">
-              Open to remote worldwide, Pakistan and Gulf time zones
+              Islamabad, Pakistan · 0343 0081774 · qulain757@gmail.com · github.com/Qurat-Ul-Aine · linkedin.com/in/qurat-ul-ain
             </p>
           </div>
 
@@ -564,7 +648,12 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           <section className="resume-section mb-4">
             <h3 className="resume-section-heading">PROFESSIONAL SUMMARY</h3>
             <p className="m-0">
-              Full Stack Developer (React, Next.js, Node.js, PostgreSQL, MongoDB) with additional experience in generative and agentic AI and technical SEO.
+              Full Stack Developer who ships production-ready web applications end to end, from React and Next.js interfaces to
+              Node.js APIs and PostgreSQL/MongoDB databases. Trained in Generative and Agentic AI, with hands-on
+              experience building AI agents and LLM-powered products, including digiMunshi, a voice-only Urdu AI khata with
+              built-in guardrails that lets Pakistani shopkeepers manage credit hands-free, and a live healthcare platform for a
+              rehabilitation center. Brings a Computer Science degree (CGPA 3.64/4.00) and practical SEO expertise to build fast,
+              responsive, search-friendly products that solve real problems.
             </p>
           </section>
 
@@ -572,7 +661,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
           <section className="resume-section mb-4">
             <h3 className="resume-section-heading">TECHNICAL SKILLS</h3>
             <div className="space-y-1">
-              {TECHNICAL_SKILLS.map((row) => (
+              {RESUME_SKILLS.map((row) => (
                 <p key={row.category} className="m-0">
                   <strong className="font-semibold text-[#111827]">{row.category}:</strong>{' '}
                   {row.items}
@@ -581,133 +670,73 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             </div>
           </section>
 
-          {/* SELECTED PROJECT */}
+          {/* PROFESSIONAL EXPERIENCE */}
           <section className="resume-section mb-4">
-            <h3 className="resume-section-heading">SELECTED PROJECT</h3>
-            <div className="resume-entry">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                <strong className="font-bold text-[#111827]">
-                  Life Ways Rehabilitation Center
-                </strong>
-                <span className="text-[#4B5563]">[Live: URL]</span>
-              </div>
-              <p className="mt-0.5 mb-0.5 font-medium text-[#111827]">
-                One platform to run a rehabilitation center: appointments, telehealth, therapy and reports across 5 role-based portals
-              </p>
-              <p className="mt-0.5 mb-1 text-[#4B5563]">
-                React, TypeScript, Vite, Tailwind, shadcn/ui, Node.js, Express, Prisma, MySQL, Socket.io, Cloudinary
-              </p>
-              <ul className="resume-bullets">
-                <li>
-                  Built a full-stack platform with a public website and 5 role-based portals (Admin, Doctor, Patient/Family, Staff, Intern) secured with JWT authentication.
-                </li>
-                <li>
-                  Designed a Prisma schema of about 58 models and 18 backend API areas covering appointments, therapy plans, prescriptions, screening, messaging, and reports.
-                </li>
-                <li>
-                  Implemented a Socket.io telehealth waiting room, smart doctor recommendation, notification and email workflows, and PDF report export.
-                </li>
-              </ul>
-            </div>
-          </section>
-
-          {/* EXPERIENCE */}
-          <section className="resume-section mb-4">
-            <h3 className="resume-section-heading">EXPERIENCE</h3>
+            <h3 className="resume-section-heading">PROFESSIONAL EXPERIENCE</h3>
             <div className="space-y-3">
-              <div className="resume-entry">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <strong className="font-bold text-[#111827]">
-                    Full Stack Developer, Freelance
-                  </strong>
-                  <span className="text-[#4B5563]">Apr 2026 – Present</span>
+              {RESUME_EXPERIENCE.map((entry) => (
+                <div key={entry.title} className="resume-entry">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <strong className="font-bold text-[#111827]">{entry.title}</strong>
+                    <span className="text-[#4B5563]">{entry.meta}</span>
+                  </div>
+                  <ul className="resume-bullets">
+                    {entry.bullets.map((bullet, bIdx) => (
+                      <li key={bIdx}>{bullet}</li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="resume-bullets">
-                  <li>
-                    Design and build complete web applications for clients, from requirements and database design to APIs, frontend and deployment.
-                  </li>
-                  <li>
-                    Implement secure JWT authentication, role-based access, REST APIs and real-time features with Socket.io.
-                  </li>
-                  <li>
-                    Handle media uploads, email workflows and production deployment, and maintain applications after release.
-                  </li>
-                </ul>
-              </div>
-
-              <div className="resume-entry">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <strong className="font-bold text-[#111827]">
-                    Generative &amp; Agentic AI Program, Pak Angels
-                  </strong>
-                  <span className="text-[#4B5563]">Aug 2026 – Oct 2026</span>
-                </div>
-                <ul className="resume-bullets">
-                  <li>
-                    Completed the Generative and Agentic AI program organized by Pak Angels.
-                  </li>
-                  <li>
-                    Built and deployed generative and agentic AI projects, including Digimunshi.
-                  </li>
-                  <li>
-                    Worked with RAG, tool calling, structured JSON outputs, prompt design and AI evaluation.
-                  </li>
-                </ul>
-              </div>
-
-              <div className="resume-entry">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <strong className="font-bold text-[#111827]">SEO Specialist</strong>
-                  <span className="text-[#4B5563]">Jun 2025 – Feb 2026</span>
-                </div>
-                <p className="mt-0.5 mb-1 text-[#4B5563]">5x Digital, COMSATS</p>
-                <ul className="resume-bullets">
-                  <li>
-                    Audited crawlability, indexation, broken links and redirects, and page speed to prioritize technical fixes.
-                  </li>
-                  <li>
-                    Optimized title tags, meta descriptions, heading hierarchy, and internal linking across [X] pages.
-                  </li>
-                  <li>
-                    Mapped keywords to search intent and restructured content; added Schema.org JSON-LD for rich results.
-                  </li>
-                  <li>
-                    Tracked organic impressions, clicks, and technical health in regular reports.
-                  </li>
-                </ul>
-              </div>
-
-              <div className="resume-entry">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <strong className="font-bold text-[#111827]">Frontend Intern</strong>
-                  <span className="text-[#4B5563]">Aug 2025 – Oct 2025</span>
-                </div>
-                <p className="mt-0.5 mb-1 text-[#4B5563]">[Indolike] · Part-time, remote</p>
-                <ul className="resume-bullets">
-                  <li>
-                    Built responsive frontend components and production UI pages using HTML, CSS, JavaScript and React in a collaborative remote team.
-                  </li>
-                </ul>
-              </div>
+              ))}
             </div>
           </section>
 
-          {/* EDUCATION AND TRAINING */}
-          <section className="resume-section">
-            <h3 className="resume-section-heading">EDUCATION AND TRAINING</h3>
-            <div className="space-y-2">
-              <div className="resume-entry">
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                  <strong className="font-bold text-[#111827]">[Degree]</strong>
-                  <span className="text-[#4B5563]">[Year]</span>
+          {/* FEATURED PROJECTS */}
+          <section className="resume-section mb-4">
+            <h3 className="resume-section-heading">FEATURED PROJECTS</h3>
+            <div className="space-y-3">
+              {RESUME_PROJECTS.map((project) => (
+                <div key={project.title} className="resume-entry">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <strong className="font-bold text-[#111827]">{project.title}</strong>
+                    {project.meta && <span className="text-[#4B5563]">{project.meta}</span>}
+                  </div>
+                  {project.location && (
+                    <p className="mt-0.5 mb-0.5 font-medium text-[#111827]">{project.location}</p>
+                  )}
+                  <ul className="resume-bullets">
+                    {project.bullets.map((bullet, bIdx) => (
+                      <li key={bIdx}>{bullet}</li>
+                    ))}
+                  </ul>
                 </div>
-                <p className="mt-0.5 mb-0 text-[#4B5563]">[University]</p>
-              </div>
-
-              <p className="resume-entry m-0 pt-0.5 text-[#111827]">
-                Technical and On-Page SEO Track · Generative and Agentic AI Systems (Applied AI Engineering)
-              </p>
+              ))}
             </div>
+          </section>
+
+          {/* EDUCATION */}
+          <section className="resume-section mb-4">
+            <h3 className="resume-section-heading">EDUCATION</h3>
+            <div className="space-y-1">
+              {RESUME_EDUCATION.map((edu) => (
+                <div key={edu.title} className="resume-entry">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <strong className="font-bold text-[#111827]">{edu.title}</strong>
+                    <span className="text-[#4B5563]">{edu.meta}</span>
+                  </div>
+                  <p className="mt-0.5 mb-0 text-[#4B5563]">{edu.detail}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* CERTIFICATIONS */}
+          <section className="resume-section">
+            <h3 className="resume-section-heading">CERTIFICATIONS</h3>
+            <ul className="resume-bullets">
+              {RESUME_CERTIFICATIONS.map((cert) => (
+                <li key={cert}>{cert}</li>
+              ))}
+            </ul>
           </section>
         </article>
       </div>

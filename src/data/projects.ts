@@ -386,4 +386,22 @@ export const projects: Project[] = [
     featured: true,
     showCaseStudy: false,
   },
+  {
+    title: 'SaaS Landing Page',
+    tagline: 'Animated, fully responsive product landing page with scroll-driven micro-interactions.',
+    badges: ['Personal Project', 'Frontend'],
+    description:
+      'A polished SaaS product landing page built with Next.js and Tailwind CSS, featuring GSAP scroll animations, micro-interactions, and a responsive layout that works smoothly across devices.',
+    stack: ['Next.js', 'Tailwind CSS', 'GSAP'],
+    features: [
+      'GSAP scroll-triggered animations and micro-interactions',
+      'Fully responsive layout across mobile, tablet, and desktop',
+      'Modern SaaS landing sections: hero, features, pricing-style content, and CTA',
+    ],
+    liveUrl: '',
+    liveLabel: 'Live Demo',
+    showLivePlaceholder: true,
+    featured: false,
+    showCaseStudy: false,
+  },
 ];
